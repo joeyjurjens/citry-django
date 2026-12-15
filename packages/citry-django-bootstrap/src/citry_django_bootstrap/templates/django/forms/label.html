@@ -1,0 +1,1 @@
+{% if use_tag %}<{{ tag }} class="form-label{% if tag == "legend" %} fs-6{% endif %}"{% include 'django/forms/attrs.html' %}>{{ label }}</{{ tag }}>{% else %}{{ label }}{% endif %}

@@ -1,0 +1,1 @@
+{% if errors %}{% if "nonfield" in error_class %}<div class="alert alert-danger" role="alert">{% for error in errors %}<div>{{ error }}</div>{% endfor %}</div>{% else %}<div class="invalid-feedback d-block"{% if errors.field_id %} id="{{ errors.field_id }}_error"{% endif %}>{% for error in errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}{% endif %}

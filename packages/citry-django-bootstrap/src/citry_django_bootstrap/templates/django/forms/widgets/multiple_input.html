@@ -1,0 +1,35 @@
+{% with id=widget.attrs.id style=choice_style %}
+<div{% if id %} id="{{ id }}"{% endif %}>
+  {% for group, options, index in widget.optgroups %}
+    {% if group %}<div class="fw-semibold mt-2">{{ group }}</div>{% endif %}
+    {% if style.buttons %}
+      <div class="btn-group" role="group"{% if style.legend_id %} aria-labelledby="{{ style.legend_id }}"{% endif %}>
+        {% for option in options %}
+          <c-bs-toggle-button
+            c-type="option['type']" c-name="option['name']" c-value='f"{option["value"]}"'
+            c-checked="option['selected']" c-disabled="option['attrs'].get('disabled', False)"
+            c-variant="style.button_variant" c-size="style.size"
+            c-attrs="{'id': option['attrs'].get('id')}"
+          >{{ option.label }}</c-bs-toggle-button>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% for option in options %}
+        <c-bs-form-check
+          c-type="style.check_type(option['type'])"
+          c-inline="style.inline" c-reverse="style.reverse"
+          c-is_invalid="style.invalid" c-is_valid="style.valid"
+        >
+          <c-bs-form-check-input
+            c-name="option['name']" c-value='f"{option["value"]}"'
+            c-checked="option['selected']" c-attrs="option['attrs']"
+          />
+          <c-bs-form-check-label c-for_="option['attrs'].get('id')">
+            {{ option.label }}
+          </c-bs-form-check-label>
+        </c-bs-form-check>
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+</div>
+{% endwith %}

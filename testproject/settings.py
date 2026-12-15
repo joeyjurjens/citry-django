@@ -8,6 +8,7 @@ ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
     "testproject",
+    "citry_django_bootstrap",
     "wagtail_block_components",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",

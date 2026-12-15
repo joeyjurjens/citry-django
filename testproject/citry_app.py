@@ -5,6 +5,7 @@ from citry_django_djc import tokenize as djc_tokenize
 from django.conf import settings
 from django.templatetags.static import static
 
+import citry_django_bootstrap
 from citry_django import CitryDjangoExtension
 from citry_django_compressor import CitryCompressorExtension
 
@@ -27,6 +28,7 @@ app = Citry(
     dirs=[settings.BASE_DIR / "components"],
 )
 app.register_library(citry_ui)
+citry_django_bootstrap.install(app)
 
 
 class Hero(Component):

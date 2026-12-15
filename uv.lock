@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "citry-django",
+    "citry-django-bootstrap",
     "citry-django-compressor",
     "citry-django-djc",
 ]
@@ -16,6 +17,7 @@ members = [
 [manifest.dependency-groups]
 dev = [
     { name = "citry-django", extras = ["django-components", "compressor"], editable = "packages/citry-django" },
+    { name = "citry-django-bootstrap", editable = "packages/citry-django-bootstrap" },
     { name = "citry-ui", specifier = ">=0.7.0" },
     { name = "crispy-bootstrap4" },
     { name = "django-bootstrap5" },
@@ -249,6 +251,18 @@ wheels = [
 ]
 
 [[package]]
+name = "citry-bootstrap"
+version = "0.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "citry" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/39/a8/3f1be151e5c132b499904516f13025883509c916f097ddd194926ee452da/citry_bootstrap-0.2.1.tar.gz", hash = "sha256:f8a6ac6ec9c61426d6f7c252c6cea9924dc595035c0652587f2aba5cb1605c84", size = 128315 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/da/93/fa6591dbb5c7a3da9629bc22686375d72d4064a4abf40256af97a07dfda2/citry_bootstrap-0.2.1-py3-none-any.whl", hash = "sha256:f39f342d6ce8c8abc0cd4192cd8814d3b41b8fd753373650de4f46bd3d65957d", size = 48593 },
+]
+
+[[package]]
 name = "citry-core"
 version = "2.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -312,6 +326,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+bootstrap = [
+    { name = "citry-django-bootstrap" },
+]
 compressor = [
     { name = "citry-django-compressor" },
 ]
@@ -322,11 +339,27 @@ django-components = [
 [package.metadata]
 requires-dist = [
     { name = "citry", specifier = ">=1.2.0,<2" },
+    { name = "citry-django-bootstrap", marker = "extra == 'bootstrap'", editable = "packages/citry-django-bootstrap" },
     { name = "citry-django-compressor", marker = "extra == 'compressor'", editable = "packages/citry-django-compressor" },
     { name = "citry-django-djc", marker = "extra == 'django-components'", editable = "packages/citry-django-djc" },
     { name = "django", specifier = ">=5.2" },
 ]
-provides-extras = ["django-components", "compressor"]
+provides-extras = ["django-components", "compressor", "bootstrap"]
+
+[[package]]
+name = "citry-django-bootstrap"
+version = "0.1.0"
+source = { editable = "packages/citry-django-bootstrap" }
+dependencies = [
+    { name = "citry-bootstrap" },
+    { name = "citry-django" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "citry-bootstrap", specifier = ">=0.2.1" },
+    { name = "citry-django", editable = "packages/citry-django" },
+]
 
 [[package]]
 name = "citry-django-compressor"

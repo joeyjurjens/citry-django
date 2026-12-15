@@ -35,6 +35,7 @@ classifiers = [
 [project.optional-dependencies]
 django-components = ["citry-django-djc>=0.4.0a1,<0.5"]
 compressor = ["citry-django-compressor>=0.4.0a1,<0.5"]
+bootstrap = ["citry-django-bootstrap>=0.1.0,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/joeyjurjens/citry-django"

@@ -1,0 +1,3 @@
+{% if widget.is_initial %}<div class="mb-2">{{ widget.initial_text }}: <a href="{{ widget.value.url }}">{{ widget.value }}</a>{% if not widget.required %}<div class="form-check"><c-bs-form-check-input type="checkbox" c-name="widget['checkbox_name']" c-attrs="{'id': widget['checkbox_id']}" /><label class="form-check-label" for="{{ widget.checkbox_id }}">{{ widget.clear_checkbox_label }}</label></div>{% endif %}</div>
+<label class="form-label">{{ widget.input_text }}</label>{% endif %}
+<c-bs-form-control type="file" c-name="widget['name']" c-attrs="widget['attrs']" />

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Form gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body>
+  <main class="container py-4">
+    <h1>Form gallery</h1>
+    <p class="text-body-secondary">Every Django field and widget, rendered by <code>BootstrapFormRenderer</code>.</p>
+    <div class="d-flex gap-3 mb-3 align-items-center">
+      <div class="btn-group">
+        {% for l in layouts %}<a class="btn btn-outline-primary{% if l == layout %} active{% endif %}" href="?layout={{ l }}{% if size %}&size={{ size }}{% endif %}">{{ l }}</a>{% endfor %}
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-outline-secondary{% if not size %} active{% endif %}" href="?layout={{ layout }}">default</a>
+        <a class="btn btn-outline-secondary{% if size == 'sm' %} active{% endif %}" href="?layout={{ layout }}&size=sm">sm</a>
+        <a class="btn btn-outline-secondary{% if size == 'lg' %} active{% endif %}" href="?layout={{ layout }}&size=lg">lg</a>
+      </div>
+    </div>
+    <ul class="nav nav-tabs mb-4">
+      <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#filled">Filled in</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#errors">With errors</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#custom">Custom layout</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#options">Options</a></li>
+      <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#formsets">Formsets</a></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane show active" id="filled">
+        <form method="post" enctype="multipart/form-data">{% csrf_token %}<c-bs-form c-form="form" c-layout="layout" c-size="size" /><button class="btn btn-primary" type="submit">Submit</button></form>
+      </div>
+      <div class="tab-pane" id="errors">
+        <form method="post" enctype="multipart/form-data" novalidate><c-bs-form c-form="invalid" c-layout="layout" c-size="size" c-error_summary="True" c-required_marker="True" /><button class="btn btn-primary" type="submit">Submit</button></form>
+      </div>
+      <div class="tab-pane" id="custom">
+        <p class="text-body-secondary">Fields placed by hand inside <code>&lt;c-bs-form&gt;</code>; they inherit its layout and size.</p>
+        <form method="post" novalidate>
+          <c-bs-form c-form="contact" c-layout="layout" c-size="size">
+            <c-bs-row c-gutter="3">
+              <c-bs-col c-md="6"><c-bs-form-field name="first_name" /></c-bs-col>
+              <c-bs-col c-md="6"><c-bs-form-field name="last_name" /></c-bs-col>
+            </c-bs-row>
+            <c-bs-form-field name="email" label="Work email" />
+            <c-bs-form-field name="topic" />
+            <c-bs-form-field name="message" help="Keep it short" />
+            <c-bs-form-field name="subscribe" label="Send me the newsletter" />
+          </c-bs-form>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+      <div class="tab-pane" id="formsets">
+        <h2 class="h5">With add and remove, and errors</h2>
+        <form method="post" novalidate>
+          <c-bs-formset formset="{{ items }}" add="Add item" c-layout="layout" c-size="size" />
+          <button class="btn btn-primary mt-3" type="submit">Save</button>
+        </form>
+        <h2 class="h5 mt-4">As a table</h2>
+        <form method="post" novalidate>
+          <c-bs-formset formset="{{ items_table }}" variant="table" add="Add line" c-size="size" />
+        </form>
+        <h2 class="h5 mt-4">Plain, without JavaScript</h2>
+        <form method="post" novalidate>
+          <c-bs-formset formset="{{ items_plain }}" variant="plain" c-layout="layout" c-size="size" />
+        </form>
+        <h2 class="h5 mt-4">Your own layout per form, also for the blank one that Add clones</h2>
+        <form method="post" novalidate>
+          <c-bs-formset formset="{{ items_custom }}" add="Add item">
+            <c-fill name="add">
+              <c-bs-formset-add variant="primary"><i class="bi bi-plus-lg"></i> Add item</c-bs-formset-add>
+            </c-fill>
+            <c-fill name="remove">
+              <c-bs-formset-remove variant="outline-danger" label="Remove item"><i class="bi bi-trash"></i></c-bs-formset-remove>
+            </c-fill>
+            <c-fill name="default">
+              <c-bs-form layout="floating">
+                <c-bs-row c-gutter="2">
+                  <c-bs-col c-md="6"><c-bs-form-field name="name" /></c-bs-col>
+                  <c-bs-col c-md="3"><c-bs-form-field name="quantity" /></c-bs-col>
+                  <c-bs-col c-md="3"><c-bs-form-field name="note" /></c-bs-col>
+                </c-bs-row>
+              </c-bs-form>
+            </c-fill>
+          </c-bs-formset>
+        </form>
+        <p class="mt-2">An add control outside the formset, by prefix:
+          <c-bs-formset-add formset="custom" variant="link"><i class="bi bi-plus-circle"></i> Add from here</c-bs-formset-add></p>
+        <h2 class="h5 mt-4"><code>can_order</code>, <code>can_delete_extra=False</code>, <code>max_num=5</code></h2>
+        <form method="post" novalidate>
+          <c-bs-formset formset="{{ items_ordered }}" variant="table" add="Add line" />
+        </form>
+        <h2 class="h5 mt-4">Plain <code>{{ formset }}</code> through <code>FORM_RENDERER</code></h2>
+        <form method="post" novalidate>{{ items_renderer }}</form>
+      </div>
+      <div class="tab-pane" id="options">
+        <h2 class="h5">Per-field options through <code>c-fields</code>, laid out with rows and columns</h2>
+        <form method="post" novalidate>
+          <c-bs-form c-form="options" c-layout="layout" c-size="size"
+            c-fields="{
+              'username': {'prepend': '@'},
+              'price': {'prepend': 'EUR', 'append': '.00'},
+              'newsletter': {'switch': True},
+              'notify': {'switch': True, 'reverse': True},
+              'size': {'inline': True},
+              'extras': {'switch': True},
+              'alignment': {'buttons': True},
+              'features': {'buttons': 'success'},
+            }">
+            <c-bs-row c-gutter="3">
+              <c-bs-col c-md="4"><c-bs-form-field name="username" /></c-bs-col>
+              <c-bs-col c-md="4"><c-bs-form-field name="price" /></c-bs-col>
+              <c-bs-col c-md="4"><c-bs-form-field name="website" /></c-bs-col>
+            </c-bs-row>
+            <c-bs-form-field name="newsletter" />
+            <c-bs-form-field name="notify" />
+            <c-bs-form-field name="size" />
+            <c-bs-form-field name="extras" />
+            <c-bs-form-field name="alignment" />
+            <c-bs-form-field name="features" />
+            <c-bs-row c-gutter="3">
+              <c-bs-col c-md="4"><c-bs-form-field name="city" /></c-bs-col>
+              <c-bs-col c-md="3"><c-bs-form-field name="zip" /></c-bs-col>
+              <c-bs-col c-md="5"><c-bs-form-field name="country" /></c-bs-col>
+            </c-bs-row>
+          </c-bs-form>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <h2 class="h5 mt-4">Valid state and tooltip feedback</h2>
+        <form method="post" novalidate>
+          <c-bs-form c-form="quick" c-show_valid="True" feedback="tooltip" />
+        </form>
+        <h2 class="h5 mt-4">Inline layout</h2>
+        <form method="post" novalidate>
+          <c-bs-form c-form="quick_unbound" layout="inline" c-fields="{'username': {'prepend': '@'}}" />
+          <button class="btn btn-primary mt-3" type="submit">Go</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

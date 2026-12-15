@@ -76,10 +76,12 @@ that ships its own loader still works.
 | Package | What it adds |
 |---|---|
 | [citry-django-compressor](packages/citry-django-compressor) | Runs each component's CSS and JS through django-compressor: precompiled, minified, and combined into one file per response. |
+| [citry-django-bootstrap](packages/citry-django-bootstrap) | Renders Django forms and formsets with [citry-bootstrap](https://github.com/joeyjurjens/citry-bootstrap) components: layouts, floating labels, input groups, error summaries, add and remove rows. |
 | [citry-django-djc](packages/citry-django-djc) | Reads Django's template syntax the way django-components does, for a project migrating off django-components. |
 
 ```bash
 pip install citry-django[compressor]
+pip install citry-django[bootstrap]
 pip install citry-django[django-components]
 ```
 

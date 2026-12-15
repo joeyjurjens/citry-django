@@ -5,10 +5,12 @@ members = ["packages/*"]
 citry-django = { workspace = true }
 citry-django-djc = { workspace = true }
 citry-django-compressor = { workspace = true }
+citry-django-bootstrap = { workspace = true }
 
 [dependency-groups]
 dev = [
     "citry-django[django-components,compressor]",
+    "citry-django-bootstrap",
     "pytest>=8.0",
     "pytest-django>=4.8",
     "wagtail>=6.0",
@@ -63,7 +65,7 @@ addopts = "--strict-markers --strict-config -q"
 
 [tool.ruff]
 line-length = 100
-src = ["packages/citry-django/src", "packages/citry-django-compressor/src", "tests", "testproject"]
+src = ["packages/citry-django/src", "packages/citry-django-compressor/src", "packages/citry-django-bootstrap/src", "tests", "testproject"]
 extend-exclude = ["citry-src", "venv", "**/migrations"]
 
 [tool.ruff.lint]
