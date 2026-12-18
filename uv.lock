@@ -348,7 +348,7 @@ provides-extras = ["django-components", "compressor", "bootstrap"]
 
 [[package]]
 name = "citry-django-bootstrap"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "packages/citry-django-bootstrap" }
 dependencies = [
     { name = "citry-bootstrap" },

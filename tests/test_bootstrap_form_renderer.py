@@ -465,3 +465,16 @@ def test_django_syntax_passes_the_form_like_c_syntax():
     assert strip.sub("", html) == strip.sub("", same)
     field = components('<c-bs-form-field field="{{ form.price }}" />', form=Options())
     assert 'name="price"' in field
+
+
+class ThirdPartyWidget(forms.Widget):
+    template_name = "testproject/widgets/third_party.html"
+
+
+class WithThirdPartyWidget(Form):
+    captcha = forms.CharField(widget=ThirdPartyWidget, required=False)
+
+
+def test_a_widget_with_its_own_template_renders_from_its_app():
+    html = WithThirdPartyWidget(renderer=BootstrapFormRenderer()).render()
+    assert 'class="third-party-widget" data-name="captcha"' in html

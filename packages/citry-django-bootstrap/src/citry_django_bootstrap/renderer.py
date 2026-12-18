@@ -104,7 +104,12 @@ class BootstrapFormRenderer(EngineMixin, BaseRenderer):
                     "DIRS": [],
                     "NAME": "citry-bootstrap-forms",
                     "OPTIONS": {
-                        "loaders": [("django.template.loaders.cached.Loader", [loader])],
+                        "loaders": [
+                            (
+                                "django.template.loaders.cached.Loader",
+                                [loader, "django.template.loaders.app_directories.Loader"],
+                            )
+                        ],
                     },
                 }
             )
