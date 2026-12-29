@@ -50,6 +50,15 @@ ANY_SEGMENT_MARKER = re.compile(
 )
 
 
+#: A segment marker from any render, as Django wrote it or escaped. Compiled
+#: once here; `_BlockState.restore` picks out its own markers by nonce.
+SEGMENT_MARKER = re.compile(
+    rf"<!--{re.escape(SEGMENT_MARKER_LABEL)}:(?P<raw_nonce>[0-9a-f]+):(?P<raw_index>\d+)-->"
+    rf"|{re.escape(str(escape('<!--')))}{re.escape(SEGMENT_MARKER_LABEL)}"
+    rf":(?P<escaped_nonce>[0-9a-f]+):(?P<escaped_index>\d+){re.escape(str(escape('-->')))}"
+)
+
+
 class _BlockState:
     """
     What a segment needs while Django renders the block around it.
@@ -90,18 +99,11 @@ class _BlockState:
 
     def restore(self, html: str) -> CitryRender:
         """Replace Django's intact markers with their structured renders."""
-        raw_prefix = f"<!--{SEGMENT_MARKER_LABEL}:{self.nonce}:"
-        raw_suffix = "-->"
-        escaped_prefix = str(escape(raw_prefix))
-        escaped_suffix = str(escape(raw_suffix))
-        pattern = re.compile(
-            rf"(?P<raw>{re.escape(raw_prefix)}(?P<raw_index>\d+){re.escape(raw_suffix)})"
-            rf"|(?P<escaped>{re.escape(escaped_prefix)}(?P<escaped_index>\d+)"
-            rf"{re.escape(escaped_suffix)})"
-        )
         occurrences: list[tuple[int, int, int, bool]] = []
         seen: list[int] = []
-        for match in pattern.finditer(html):
+        for match in SEGMENT_MARKER.finditer(html):
+            if self.nonce not in (match.group("raw_nonce"), match.group("escaped_nonce")):
+                continue
             raw_index = match.group("raw_index")
             index = int(raw_index if raw_index is not None else match.group("escaped_index"))
             seen.append(index)
