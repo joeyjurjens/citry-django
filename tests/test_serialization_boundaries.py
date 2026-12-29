@@ -178,6 +178,22 @@ def test_a_django_tag_that_changes_a_reached_marker_fails_loudly() -> None:
         str(Page())
 
 
+def test_restoring_a_django_block_compiles_no_marker_pattern(render, monkeypatch) -> None:
+    """A pattern holding the block's nonce would miss `re`'s cache on every render."""
+    source = "{% if 1 %}<p>{{ 1 }}</p>{% endif %}"
+    render(source)
+    compiled: list[str] = []
+    compile_pattern = re.compile
+
+    def spy(pattern, flags=0):
+        compiled.append(str(pattern))
+        return compile_pattern(pattern, flags)
+
+    monkeypatch.setattr(re, "compile", spy)
+    assert "<p" in render(source)
+    assert not [pattern for pattern in compiled if "SeGmEnT" in pattern]
+
+
 @pytest.mark.parametrize("nonce_source", ["csp_nonce", "CSP_NONCE", "request"])
 def test_host_nonce_reaches_strict_citry_serialization(
     monkeypatch,
